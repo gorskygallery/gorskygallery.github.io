@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>gorskygallery — Архив С. М. Прокудина-Горского</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@vscode/codicons@0.0.36/dist/codicon.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-bar">
+      <a href="#" class="logo">
+        <span>gorskygallery</span>
+      </a>
+      <div class="header-right">
+        <label class="search-box">
+          <i class="codicon codicon-search search-icon" aria-hidden="true"></i>
+          <input
+            type="search"
+            id="search"
+            class="search"
+            placeholder="Поиск по названию, месту, тегам..."
+            aria-label="Поиск фотографий"
+          />
+        </label>
+        <span id="count" class="count">0 работ</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <div id="gallery" class="grid" aria-live="polite"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="legal-label">
+        <i class="codicon codicon-law" aria-hidden="true"></i>
+        <span>Правовая информация</span>
+      </div>
+      <p class="legal-copy">
+        Фотографии С. М. Прокудина-Горского (1905–1915). Источник: Библиотека Конгресса США
+        (Library of Congress, Prints and Photographs Division, Prokudin-Gorskii Collection).
+        Ограничения на публикацию отсутствуют (Public Domain).
+        Цифровая реставрация и описания выполнены с помощью ИИ: мелкие детали, цвета и предположения могут отличаться от оригинала.
+      </p>
+    </div>
+  </footer>
+
+  <div id="modal" class="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="viewer-topbar">
+      <span class="viewer-id-wrap">
+        <i class="codicon codicon-symbol-number" aria-hidden="true"></i>
+        <span class="viewer-id" id="modal-id"></span>
+      </span>
+      <div class="viewer-top-actions">
+        <a id="modal-download" class="viewer-action" href="#" download>
+          <i class="codicon codicon-desktop-download" aria-hidden="true"></i>
+          <span>Скачать фото</span>
+        </a>
+        <button type="button" class="viewer-close" id="modal-close" aria-label="Закрыть">
+          <i class="codicon codicon-close" aria-hidden="true"></i>
+          <span>Закрыть</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="viewer-stage">
+      <div class="viewer-canvas" id="viewer-wrap">
+        <img id="modal-img" src="" alt="" draggable="false" />
+        <button type="button" class="stage-arrow stage-prev" id="nav-prev" aria-label="Предыдущее">
+          <i class="codicon codicon-chevron-left" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="stage-arrow stage-next" id="nav-next" aria-label="Следующее">
+          <i class="codicon codicon-chevron-right" aria-hidden="true"></i>
+        </button>
+        <div class="zoom-bar">
+          <button type="button" id="zoom-out" title="Уменьшить" aria-label="Уменьшить">
+            <i class="codicon codicon-zoom-out" aria-hidden="true"></i>
+          </button>
+          <span id="zoom-level">100%</span>
+          <button type="button" id="zoom-in" title="Приблизить" aria-label="Приблизить">
+            <i class="codicon codicon-zoom-in" aria-hidden="true"></i>
+          </button>
+          <button type="button" id="zoom-reset" title="Сбросить масштаб" aria-label="Сбросить масштаб">
+            <i class="codicon codicon-screen-normal" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <aside class="viewer-sidebar">
+        <h2 id="modal-title"></h2>
+        <div class="meta-row">
+          <span class="meta-key"><i class="codicon codicon-calendar" aria-hidden="true"></i> Год</span>
+          <span id="modal-date"></span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-key"><i class="codicon codicon-location" aria-hidden="true"></i> Место</span>
+          <span id="modal-location"></span>
+        </div>
+        <p id="modal-desc" class="viewer-desc"></p>
+        <div id="modal-tags" class="viewer-tags"></div>
+        <p class="viewer-disclaimer">
+          <i class="codicon codicon-info" aria-hidden="true"></i>
+          <span>ИИ-реставрация и описание: мелкие детали и предположения могут отличаться от оригинала.</span>
+        </p>
+        <div class="viewer-actions">
+          <a id="modal-download-btn" class="viewer-source" href="#" download>
+            <i class="codicon codicon-desktop-download" aria-hidden="true"></i>
+            <span>Скачать JPG</span>
+          </a>
+          <a id="modal-link" class="viewer-source" href="#" target="_blank" rel="noopener noreferrer">
+            <span>Библиотека Конгресса</span>
+            <i class="codicon codicon-link-external" aria-hidden="true"></i>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

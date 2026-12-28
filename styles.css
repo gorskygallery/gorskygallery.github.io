@@ -72,12 +72,8 @@ html, body {
   text-decoration: none;
 }
 
-.logo-mark, .layout-toggle, .viewer-position {
+.layout-toggle, .viewer-position {
   display: none;
-}
-
-.logo-mark rect {
-  mix-blend-mode: multiply;
 }
 
 .logo span {
@@ -578,10 +574,6 @@ html:has(.viewer[open]) {
   .logo {
     font-size: 20px;
     letter-spacing: -0.045em;
-  }
-  .logo-mark {
-    display: block;
-    isolation: isolate;
   }
   .header-right {
     gap: 10px;

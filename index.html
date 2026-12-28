@@ -2,18 +2,23 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>gorskygallery — Архив С. М. Прокудина-Горского</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@vscode/codicons@0.0.36/dist/codicon.css" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
   <header class="site-header">
     <div class="container header-bar">
-      <a href="#" class="logo">
+      <a href="#" class="logo" aria-label="gorskygallery — наверх">
+        <svg class="logo-mark" width="30" height="28" viewBox="0 0 30 28" aria-hidden="true">
+          <rect x="1" y="1" width="18" height="22" rx="4" fill="#db6046"/>
+          <rect x="6" y="3" width="18" height="22" rx="4" fill="#edb949"/>
+          <rect x="11" y="5" width="18" height="22" rx="4" fill="#308c92"/>
+        </svg>
         <span>gorskygallery</span>
       </a>
       <div class="header-right">
@@ -23,17 +28,36 @@
             type="search"
             id="search"
             class="search"
-            placeholder="Поиск по названию, месту, тегам..."
+            placeholder="Поиск по архиву"
+            enterkeyhint="search"
             aria-label="Поиск фотографий"
           />
         </label>
-        <span id="count" class="count">0 работ</span>
+        <span id="count" class="count" role="status">Загрузка…</span>
+        <button type="button" class="layout-toggle" id="layout-toggle" aria-label="Крупные фотографии" aria-pressed="false" aria-controls="gallery">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <g class="layout-large">
+              <rect x="3" y="3" width="18" height="7" rx="2"/>
+              <rect x="3" y="14" width="18" height="7" rx="2"/>
+            </g>
+            <g class="layout-grid">
+              <rect x="3" y="3" width="7" height="7" rx="2"/>
+              <rect x="14" y="3" width="7" height="7" rx="2"/>
+              <rect x="3" y="14" width="7" height="7" rx="2"/>
+              <rect x="14" y="14" width="7" height="7" rx="2"/>
+            </g>
+          </svg>
+        </button>
       </div>
     </div>
   </header>
 
   <main class="container main-content">
-    <div id="gallery" class="grid" aria-live="polite"></div>
+    <div id="gallery" class="grid"></div>
+    <div id="empty" class="empty" hidden>
+      <p>Фотографии не найдены</p>
+      <button type="button" id="clear-search">Сбросить поиск</button>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -51,18 +75,19 @@
     </div>
   </footer>
 
-  <div id="modal" class="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <dialog id="modal" class="viewer" aria-labelledby="modal-title">
     <div class="viewer-topbar">
       <span class="viewer-id-wrap">
         <i class="codicon codicon-symbol-number" aria-hidden="true"></i>
         <span class="viewer-id" id="modal-id"></span>
       </span>
+      <span class="viewer-position" id="viewer-position" aria-live="polite"></span>
       <div class="viewer-top-actions">
-        <a id="modal-download" class="viewer-action" href="#" download>
+        <a id="modal-download" class="viewer-action" href="#" aria-label="Скачать фото" download>
           <i class="codicon codicon-desktop-download" aria-hidden="true"></i>
           <span>Скачать фото</span>
         </a>
-        <button type="button" class="viewer-close" id="modal-close" aria-label="Закрыть">
+        <button type="button" class="viewer-close" id="modal-close" aria-label="Закрыть" autofocus>
           <i class="codicon codicon-close" aria-hidden="true"></i>
           <span>Закрыть</span>
         </button>
@@ -70,8 +95,10 @@
     </div>
 
     <div class="viewer-stage">
-      <div class="viewer-canvas" id="viewer-wrap">
-        <img id="modal-img" src="" alt="" draggable="false" />
+      <div class="viewer-media">
+        <div class="viewer-canvas" id="viewer-wrap">
+          <img id="modal-img" alt="" draggable="false" />
+        </div>
         <button type="button" class="stage-arrow stage-prev" id="nav-prev" aria-label="Предыдущее">
           <i class="codicon codicon-chevron-left" aria-hidden="true"></i>
         </button>
@@ -120,8 +147,8 @@
         </div>
       </aside>
     </div>
-  </div>
+  </dialog>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
